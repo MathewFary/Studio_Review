@@ -98,6 +98,9 @@ button.act:disabled { opacity: .55; cursor: default; }
 .toc a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 700 14px/1.3 var(--display); }
 .toc a span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 12px; }
 .toc a:hover, .toc a:focus-visible { border-color: var(--accent-ink); outline: none; }
+.toc a[aria-selected="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink); }
+.toc a[aria-selected="false"] span { background: var(--line); color: var(--ink); }
+section.version[hidden] { display: none; }
 .stack > .version + .version { border-top: 2px solid var(--line); padding-top: 28px; }
 details.older { border-top: 1px solid var(--line); padding-top: 14px; }
 details.older > summary { cursor: pointer; font: 700 15px/1.3 var(--display); color: var(--muted); }
@@ -124,7 +127,7 @@ footer { color: var(--muted); font-size: 13px; }
 </main>
 
 <script>
-const DATA = /*@DATA*/{"project":{"title":"Den s baterií · vzhled obrazu","client":"Bateree","key":"den-s-baterii-vzhledy-ee8dd910","type":"carousel","bundle":true,"date":"2026-11-30"},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Bateree · revize","credit":"","avatars":["#00C899","#73E1C6","#E0F8F3","#9FE9D5","#4FD6B2"]},"versions":[{"slug":"den-s-baterii","title":"Mrazírna: jak může vypadat ukázka systému","v":7,"date":"2026-11-30","status":"review","changes":["3D Blender: nápis MRAZÍRNA na fasádě (podsvícený večer), čísla a semafory u doků, polep návěsu, nápis bateree na skříních, výstražné cedulky, spáry panelů","3D Blender: večer v modré hodince, blíž náladě varianty Plate","3D Blender: každá část systému má vlastní kartu u sebe, čísla z dema pro 8:00, 10:30 a 18:30"],"videos":[{"key":"den-s-baterii-3lender","label":"3D-Blender","file":"3D-Blender","w":1920,"h":1080,"seconds":6,"size":7981924,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/3D-Blender/slide-01.mp4","poster":"den-s-baterii/v7/3D-Blender/slide-01.jpg","size":3190287,"seconds":6},{"n":2,"file":"slide-02.mp4","src":"den-s-baterii/v7/3D-Blender/slide-02.mp4","poster":"den-s-baterii/v7/3D-Blender/slide-02.jpg","size":2254983,"seconds":6},{"n":3,"file":"slide-03.mp4","src":"den-s-baterii/v7/3D-Blender/slide-03.mp4","poster":"den-s-baterii/v7/3D-Blender/slide-03.jpg","size":2536654,"seconds":6}]},{"key":"den-s-baterii-2lay","label":"2D-Clay","file":"2D-Clay","w":1920,"h":1080,"seconds":8,"size":1920705,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/2D-Clay/slide-01.mp4","poster":"den-s-baterii/v7/2D-Clay/slide-01.jpg","size":1920705,"seconds":8}]},{"key":"den-s-baterii-2lueprint","label":"2D-Blueprint","file":"2D-Blueprint","w":1920,"h":1080,"seconds":8,"size":3364056,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/2D-Blueprint/slide-01.mp4","poster":"den-s-baterii/v7/2D-Blueprint/slide-01.jpg","size":3364056,"seconds":8}]},{"key":"den-s-baterii-2late","label":"2D-Plate","file":"2D-Plate","w":1920,"h":1080,"seconds":8,"size":4297768,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/2D-Plate/slide-01.mp4","poster":"den-s-baterii/v7/2D-Plate/slide-01.jpg","size":4297768,"seconds":8}]},{"key":"den-s-baterii-2cada","label":"2D-Scada","file":"2D-Scada","w":1920,"h":1080,"seconds":8,"size":2205554,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/2D-Scada/slide-01.mp4","poster":"den-s-baterii/v7/2D-Scada/slide-01.jpg","size":2205554,"seconds":8}]},{"key":"den-s-baterii-3hree","label":"3D-Three","file":"3D-Three","w":1920,"h":1080,"seconds":10,"size":9929491,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v7/3D-Three/slide-01.mp4","poster":"den-s-baterii/v7/3D-Three/slide-01.jpg","size":9929491,"seconds":10}]}],"approvalKey":"_approval-den-s-baterii","comments":true}]}/*@END*/;
+const DATA = /*@DATA*/{"project":{"title":"Den s baterií · vzhled obrazu","client":"Bateree","key":"den-s-baterii-vzhledy-ee8dd910","type":"carousel","bundle":true,"date":"2026-11-30"},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Bateree · revize","credit":"","avatars":["#00C899","#73E1C6","#E0F8F3","#9FE9D5","#4FD6B2"]},"versions":[{"slug":"den-s-baterii","title":"Mrazírna: jak může vypadat ukázka systému","v":8,"date":"2026-11-30","status":"review","changes":["3D Blender: nová scéna rozvržená podle referenčního obrázku (Mlékárna), s naším obsahem: hala Mrazírna, druhá hala s FV, EMS uprostřed, kogenerace, elektrokotel, trafo, zeď s bránou a vrátnicí, malé parkoviště","3D Blender: každý tok energie má vlastní barvu a vzor (síť, FV, baterie, mrazírna, kogenerace, elektrokotel), šipky ukazují směr","3D Blender: baterie v reálném polepu Bateree (bílé skříně + velký kontejner, mátová značka, tmavě zelené logo)","3D Blender: UI jako na referenci: hodiny, limit sítě, karta u každé části, spodní lišta se spotovou cenou a průběhem dne","Kogenerace a elektrokotel: hodnoty jsou zatím zástupné, čekáme na reálná čísla"],"videos":[{"key":"den-s-baterii-3lender","label":"3D-Blender","file":"3D-Blender","w":1920,"h":1080,"seconds":6,"size":6988955,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/3D-Blender/slide-01.mp4","poster":"den-s-baterii/v8/3D-Blender/slide-01.jpg","size":2472774,"seconds":6},{"n":2,"file":"slide-02.mp4","src":"den-s-baterii/v8/3D-Blender/slide-02.mp4","poster":"den-s-baterii/v8/3D-Blender/slide-02.jpg","size":2361940,"seconds":6},{"n":3,"file":"slide-03.mp4","src":"den-s-baterii/v8/3D-Blender/slide-03.mp4","poster":"den-s-baterii/v8/3D-Blender/slide-03.jpg","size":2154241,"seconds":6}]},{"key":"den-s-baterii-2lay","label":"2D-Clay","file":"2D-Clay","w":1920,"h":1080,"seconds":8,"size":1920705,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/2D-Clay/slide-01.mp4","poster":"den-s-baterii/v8/2D-Clay/slide-01.jpg","size":1920705,"seconds":8}]},{"key":"den-s-baterii-2lueprint","label":"2D-Blueprint","file":"2D-Blueprint","w":1920,"h":1080,"seconds":8,"size":3364056,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/2D-Blueprint/slide-01.mp4","poster":"den-s-baterii/v8/2D-Blueprint/slide-01.jpg","size":3364056,"seconds":8}]},{"key":"den-s-baterii-2late","label":"2D-Plate","file":"2D-Plate","w":1920,"h":1080,"seconds":8,"size":4297768,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/2D-Plate/slide-01.mp4","poster":"den-s-baterii/v8/2D-Plate/slide-01.jpg","size":4297768,"seconds":8}]},{"key":"den-s-baterii-2cada","label":"2D-Scada","file":"2D-Scada","w":1920,"h":1080,"seconds":8,"size":2205554,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/2D-Scada/slide-01.mp4","poster":"den-s-baterii/v8/2D-Scada/slide-01.jpg","size":2205554,"seconds":8}]},{"key":"den-s-baterii-3hree","label":"3D-Three","file":"3D-Three","w":1920,"h":1080,"seconds":10,"size":9929491,"slides":[{"n":1,"file":"slide-01.mp4","src":"den-s-baterii/v8/3D-Three/slide-01.mp4","poster":"den-s-baterii/v8/3D-Three/slide-01.jpg","size":9929491,"seconds":10}]}],"approvalKey":"_approval-den-s-baterii","comments":true}]}/*@END*/;
 const API = DATA.endpoint;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -481,14 +484,36 @@ if (DATA.project.bundle) meta.append(el("span", { text: `${nPosts} ${nPosts === 
 if (DATA.project.client) meta.append(el("span", { text: DATA.project.client }));
 const root = document.getElementById("versions");
 if (DATA.project.bundle) {
-  // several posts on one page: a jump list, then one section per post (each with its own approval)
-  if (DATA.versions.length > 1) {
-    const nav = el("nav", { class: "toc", "aria-label": "Příspěvky na této stránce" });
-    DATA.versions.forEach((v, i) => nav.append(el("a", { href: `#p-${v.slug}` }, el("span", { text: String(i + 1) }), el("b", { text: v.title }))));
-    root.append(nav);
-  }
+  // several posts on one page: tabs on top switch which post is shown (each post keeps its own
+  // comments and approval); the tab is kept in the URL (#p-<slug>) so a link opens on that post
   const stack = el("div", { class: "stack" });
-  for (const v of DATA.versions) stack.append(versionSection(v, true));
+  const sections = DATA.versions.map((v) => versionSection(v, true));
+  for (const s of sections) stack.append(s);
+  if (DATA.versions.length > 1) {
+    const nav = el("nav", { class: "toc", role: "tablist", "aria-label": "Příspěvky na této stránce" });
+    const tabs = DATA.versions.map((v, i) =>
+      el("a", { href: `#p-${v.slug}`, role: "tab", "aria-controls": `p-${v.slug}` }, el("span", { text: String(i + 1) }), el("b", { text: v.title })),
+    );
+    const show = (slug, push) => {
+      const i = Math.max(0, DATA.versions.findIndex((v) => v.slug === slug));
+      sections.forEach((s, j) => {
+        s.hidden = j !== i;
+        if (j !== i) s.querySelectorAll("video").forEach((m) => m.pause());
+      });
+      tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+      if (push) history.replaceState(null, "", `#p-${DATA.versions[i].slug}`);
+    };
+    tabs.forEach((t, i) =>
+      t.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(DATA.versions[i].slug, true);
+      }),
+    );
+    nav.append(...tabs);
+    root.append(nav);
+    show(location.hash.replace(/^#p-/, ""), false);
+    window.addEventListener("hashchange", () => show(location.hash.replace(/^#p-/, ""), false));
+  }
   root.append(stack);
 } else if (DATA.project.showAll) {
   // project.json review.showAll: every version open side by side (e.g. look variants to choose from), oldest first
