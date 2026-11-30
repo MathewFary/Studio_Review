@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Revize · Podcast Nabito – jmenovky a přechody</title>
+<title>Revize · Podcast Nabito – grafika</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
@@ -98,6 +98,9 @@ button.act:disabled { opacity: .55; cursor: default; }
 .toc a { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 700 14px/1.3 var(--display); }
 .toc a span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 12px; }
 .toc a:hover, .toc a:focus-visible { border-color: var(--accent-ink); outline: none; }
+.toc a[aria-selected="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink); }
+.toc a[aria-selected="false"] span { background: var(--line); color: var(--ink); }
+section.version[hidden] { display: none; }
 .stack > .version + .version { border-top: 2px solid var(--line); padding-top: 28px; }
 details.older { border-top: 1px solid var(--line); padding-top: 14px; }
 details.older > summary { cursor: pointer; font: 700 15px/1.3 var(--display); color: var(--muted); }
@@ -124,7 +127,7 @@ footer { color: var(--muted); font-size: 13px; }
 </main>
 
 <script>
-const DATA = /*@DATA*/{"project":{"title":"Podcast Nabito – jmenovky a přechody","client":"Bateree","key":"podcast-grafika-39bac99e","type":"landscape","showAll":false},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Bateree · revize","credit":"","avatars":["#00C899","#73E1C6","#E0F8F3","#9FE9D5","#4FD6B2"]},"versions":[{"v":1,"date":"2026-11-30","status":"review","changes":["Jmenovka hosta a přechod mezi bloky pro podcast Nabito","Ukázka, jak grafika vypadá přímo v podcastu (jmenovky, přechod, kapitola, číslo)"],"videos":[{"key":"nabitolowerthirdnahled","label":"Jmenovka hosta (6 s)","file":"Nabito-LowerThird-nahled.mp4","src":"v1/Nabito-LowerThird-nahled.mp4","poster":"v1/Nabito-LowerThird-nahled.jpg","size":2047424,"w":1920,"h":1080,"seconds":6},{"key":"nabitotransitionnahled","label":"Přechod mezi bloky (1,1 s)","file":"Nabito-Transition-nahled.mp4","src":"v1/Nabito-Transition-nahled.mp4","poster":"v1/Nabito-Transition-nahled.jpg","size":337158,"w":1920,"h":1080,"seconds":1.1},{"key":"nabitografikashowcase","label":"Ukázka v podcastu: jmenovky, přechod, kapitola, číslo (22 s)","file":"Nabito-Grafika-Showcase.mp4","src":"v1/Nabito-Grafika-Showcase.mp4","poster":"v1/Nabito-Grafika-Showcase.jpg","size":7805065,"w":1920,"h":1080,"seconds":22.02}],"comments":true}]}/*@END*/;
+const DATA = /*@DATA*/{"project":{"title":"Podcast Nabito – grafika","client":"Bateree","key":"podcast-grafika-39bac99e","type":"landscape","showAll":false},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Bateree · revize","credit":"","avatars":["#00C899","#73E1C6","#E0F8F3","#9FE9D5","#4FD6B2"]},"versions":[{"v":2,"date":"2026-11-30","status":"review","changes":["Kapitola a číslo v rohu jsou teď i jako samostatná videa, ne jen v ukázce"],"videos":[{"key":"nabitolowerthirdnahled","label":"Jmenovka hosta (6 s)","file":"Nabito-LowerThird-nahled.mp4","src":"v2/Nabito-LowerThird-nahled.mp4","poster":"v2/Nabito-LowerThird-nahled.jpg","size":2047424,"w":1920,"h":1080,"seconds":6},{"key":"nabitotransitionnahled","label":"Přechod mezi bloky (1,1 s)","file":"Nabito-Transition-nahled.mp4","src":"v2/Nabito-Transition-nahled.mp4","poster":"v2/Nabito-Transition-nahled.jpg","size":337158,"w":1920,"h":1080,"seconds":1.1},{"key":"nabitochapternahled","label":"Kapitola (4,5 s)","file":"Nabito-Chapter-nahled.mp4","src":"v2/Nabito-Chapter-nahled.mp4","poster":"v2/Nabito-Chapter-nahled.jpg","size":1339527,"w":1920,"h":1080,"seconds":4.5},{"key":"nabitostatnahled","label":"Číslo / citace v rohu (5 s)","file":"Nabito-Stat-nahled.mp4","src":"v2/Nabito-Stat-nahled.mp4","poster":"v2/Nabito-Stat-nahled.jpg","size":1623642,"w":1920,"h":1080,"seconds":5},{"key":"nabitografikashowcase","label":"Ukázka v podcastu: jmenovky, přechod, kapitola, číslo (22 s)","file":"Nabito-Grafika-Showcase.mp4","src":"v2/Nabito-Grafika-Showcase.mp4","poster":"v2/Nabito-Grafika-Showcase.jpg","size":7805065,"w":1920,"h":1080,"seconds":22.02}],"comments":true},{"v":1,"date":"2026-11-30","status":"review","changes":["Jmenovka hosta a přechod mezi bloky pro podcast Nabito","Ukázka, jak grafika vypadá přímo v podcastu (jmenovky, přechod, kapitola, číslo)"],"videos":[{"key":"nabitolowerthirdnahled","label":"Jmenovka hosta (6 s)","file":"Nabito-LowerThird-nahled.mp4","src":"v1/Nabito-LowerThird-nahled.mp4","poster":"v1/Nabito-LowerThird-nahled.jpg","size":2047424,"w":1920,"h":1080,"seconds":6},{"key":"nabitotransitionnahled","label":"Přechod mezi bloky (1,1 s)","file":"Nabito-Transition-nahled.mp4","src":"v1/Nabito-Transition-nahled.mp4","poster":"v1/Nabito-Transition-nahled.jpg","size":337158,"w":1920,"h":1080,"seconds":1.1},{"key":"nabitografikashowcase","label":"Ukázka v podcastu: jmenovky, přechod, kapitola, číslo (22 s)","file":"Nabito-Grafika-Showcase.mp4","src":"v1/Nabito-Grafika-Showcase.mp4","poster":"v1/Nabito-Grafika-Showcase.jpg","size":7805065,"w":1920,"h":1080,"seconds":22.02}],"comments":true}]}/*@END*/;
 const API = DATA.endpoint;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -481,14 +484,36 @@ if (DATA.project.bundle) meta.append(el("span", { text: `${nPosts} ${nPosts === 
 if (DATA.project.client) meta.append(el("span", { text: DATA.project.client }));
 const root = document.getElementById("versions");
 if (DATA.project.bundle) {
-  // several posts on one page: a jump list, then one section per post (each with its own approval)
-  if (DATA.versions.length > 1) {
-    const nav = el("nav", { class: "toc", "aria-label": "Příspěvky na této stránce" });
-    DATA.versions.forEach((v, i) => nav.append(el("a", { href: `#p-${v.slug}` }, el("span", { text: String(i + 1) }), el("b", { text: v.title }))));
-    root.append(nav);
-  }
+  // several posts on one page: tabs on top switch which post is shown (each post keeps its own
+  // comments and approval); the tab is kept in the URL (#p-<slug>) so a link opens on that post
   const stack = el("div", { class: "stack" });
-  for (const v of DATA.versions) stack.append(versionSection(v, true));
+  const sections = DATA.versions.map((v) => versionSection(v, true));
+  for (const s of sections) stack.append(s);
+  if (DATA.versions.length > 1) {
+    const nav = el("nav", { class: "toc", role: "tablist", "aria-label": "Příspěvky na této stránce" });
+    const tabs = DATA.versions.map((v, i) =>
+      el("a", { href: `#p-${v.slug}`, role: "tab", "aria-controls": `p-${v.slug}` }, el("span", { text: String(i + 1) }), el("b", { text: v.title })),
+    );
+    const show = (slug, push) => {
+      const i = Math.max(0, DATA.versions.findIndex((v) => v.slug === slug));
+      sections.forEach((s, j) => {
+        s.hidden = j !== i;
+        if (j !== i) s.querySelectorAll("video").forEach((m) => m.pause());
+      });
+      tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+      if (push) history.replaceState(null, "", `#p-${DATA.versions[i].slug}`);
+    };
+    tabs.forEach((t, i) =>
+      t.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(DATA.versions[i].slug, true);
+      }),
+    );
+    nav.append(...tabs);
+    root.append(nav);
+    show(location.hash.replace(/^#p-/, ""), false);
+    window.addEventListener("hashchange", () => show(location.hash.replace(/^#p-/, ""), false));
+  }
   root.append(stack);
 } else if (DATA.project.showAll) {
   // project.json review.showAll: every version open side by side (e.g. look variants to choose from), oldest first
