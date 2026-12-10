@@ -40,11 +40,12 @@ section.version { display: grid; gap: 18px; }
 .vhead .date { color: var(--muted); font-variant-numeric: tabular-nums; }
 .videos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
 .videos.landscape { grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); }
+.card.wide { grid-column: 1 / -1; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
 .card h3 { margin: 0; font: 700 15px/1.3 var(--display); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .card h3 span { font: 500 12px/1.3 var(--mono); color: var(--muted); }
 .frame { background: #000; border-radius: 12px; overflow: hidden; }
-video { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #000; }
+video { display: block; width: 100%; max-width: 100%; min-width: 0; max-height: 72vh; object-fit: contain; background: #000; }
 .frame { position: relative; }
 .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); color: #000; font: 700 24px/1 var(--display); cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; }
 .nav.prev { left: 10px; } .nav.next { right: 10px; } .nav[hidden] { display: none; }
@@ -253,7 +254,7 @@ function videoCard(ver, vid) {
   const ticks = el("div", { class: "ticks", role: "group" });
   const scale = el("div", { class: "scale", "aria-hidden": "true" });
   let tickEls = [];
-  let n = 1;
+  let n = 1, per = 1; // per = seconds per tick (long videos get fewer, wider ticks)
   card.append(el("div", { class: "timeline" }, ticks, scale));
 
   // composer
@@ -266,7 +267,8 @@ function videoCard(ver, vid) {
   text.addEventListener("focus", () => video.pause());
   const paint = () => {
     const c = sec();
-    tickEls.forEach((t, i) => { t.classList.toggle("on", i === c); t.classList.toggle("past", i < c); });
+    const ci = Math.floor(c / per);
+    tickEls.forEach((t, i) => { t.classList.toggle("on", i === ci); t.classList.toggle("past", i < ci); });
     send.textContent = `Odeslat · ${at(c)}`;
   };
   video.addEventListener("timeupdate", paint);
@@ -305,14 +307,15 @@ function videoCard(ver, vid) {
     tickEls = [];
     ticks.replaceChildren();
     ticks.setAttribute("aria-label", `${vid.label}${multi ? `, ${c.name}` : ""}, časová osa`);
-    for (let s = 0; s < n; s++) {
+    per = [1, 5, 10, 15, 30, 60].find((p) => n / p <= 120) ?? 60;
+    for (let s = 0; s < n; s += per) {
       const t = el("button", { class: "tick", type: "button", title: fmt(s), "aria-label": `${multi ? `${c.name} ` : ""}v ${fmt(s)}` });
       t.addEventListener("click", () => { video.currentTime = s; });
       ticks.append(t);
       tickEls.push(t);
     }
     scale.replaceChildren();
-    const step = n > 40 ? 10 : n > 12 ? 5 : 1;
+    const step = [1, 5, 10, 30, 60, 120, 300, 600].find((p) => n / p <= 8) ?? 600;
     for (let s = 0; s < n; s += step) {
       const sp = el("span", { text: fmt(s) });
       sp.style.left = `${(s / n) * 100}%`;
@@ -388,7 +391,8 @@ function videoCard(ver, vid) {
   function mark() {
     const roots = mine().filter((c) => !c.parent);
     const here = new Set(roots.filter((c) => c.video === clips[cur].key).map((c) => c.second));
-    tickEls.forEach((t, i) => t.classList.toggle("has", here.has(i)));
+    const hereT = new Set([...here].map((x) => Math.floor(x / per)));
+    tickEls.forEach((t, i) => t.classList.toggle("has", hereT.has(i)));
     const slides = new Set(roots.map((c) => c.video));
     thumbs.forEach((t, j) => t.classList.toggle("has", slides.has(clips[j].key)));
   }
@@ -458,7 +462,11 @@ function versionSection(ver, latest) {
   s.append(approvalBox(ver));
   const landscape = ver.videos.every((v) => v.w > v.h);
   const grid = el("div", { class: `videos${landscape ? " landscape" : ""}` });
-  for (const vid of ver.videos) grid.append(videoCard(ver, vid));
+  for (const vid of ver.videos) {
+    const card = videoCard(ver, vid);
+    if (!landscape && vid.w > vid.h) card.classList.add("wide"); // a 16:9 video among vertical ones gets its own row
+    grid.append(card);
+  }
   s.append(grid);
   if (ver.changes && ver.changes.length) {
     s.append(el("h3", { text: latest ? "Co se v této verzi změnilo" : "Co se změnilo" }));
