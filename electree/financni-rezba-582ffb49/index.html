@@ -184,7 +184,9 @@ async function load() {
     const r = await fetch(`${API}?project=${encodeURIComponent(DATA.project.key)}`);
     const j = await r.json();
     if (j.ok) {
-      comments = j.comments;
+      // resolved threads (done = TRUE in the Sheet) are hidden from the page, replies included
+      const gone = new Set(j.comments.filter((c) => c.done).map((c) => c.id));
+      comments = j.comments.filter((c) => !gone.has(c.id) && !gone.has(c.parent));
       cards.forEach((c) => c.render());
       approvalBoxes.forEach((r) => r());
     }
