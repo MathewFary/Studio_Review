@@ -40,11 +40,12 @@ section.version { display: grid; gap: 18px; }
 .vhead .date { color: var(--muted); font-variant-numeric: tabular-nums; }
 .videos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
 .videos.landscape { grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); }
+.card.wide { grid-column: 1 / -1; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
 .card h3 { margin: 0; font: 700 15px/1.3 var(--display); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .card h3 span { font: 500 12px/1.3 var(--mono); color: var(--muted); }
 .frame { background: #000; border-radius: 12px; overflow: hidden; }
-video { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #000; }
+video { display: block; width: 100%; max-width: 100%; min-width: 0; max-height: 72vh; object-fit: contain; background: #000; }
 .frame { position: relative; }
 .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); color: #000; font: 700 24px/1 var(--display); cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; }
 .nav.prev { left: 10px; } .nav.next { right: 10px; } .nav[hidden] { display: none; }
@@ -127,7 +128,7 @@ footer { color: var(--muted); font-size: 13px; }
 </main>
 
 <script>
-const DATA = /*@DATA*/{"project":{"title":"Electree · reels leden–únor","client":"Dodavatel","key":"dodavatel-reels-zima-e90e98d6","type":"carousel","bundle":true,"date":"2026-12-09"},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Electree · revize","credit":"","avatars":["#D7FF00","#96D5B7","#D8EAE0","#BFE8A8","#E6F59A"]},"versions":[{"slug":"vanocni-svetylka","title":"Vánoční světýlka","v":3,"date":"2026-12-09","status":"review","changes":["Rychlejší začátek","Modelový příklad níž dole uprostřed, jen u stromku a domečku"],"videos":[{"key":"vanocni-svetylka-nomusic","label":"Bez hudby","file":"VanocniSvetylka-NoMusic.mp4","src":"vanocni-svetylka/v3/VanocniSvetylka-NoMusic.mp4","poster":"vanocni-svetylka/v3/VanocniSvetylka-NoMusic.jpg","size":11138982,"w":1080,"h":1920,"seconds":37}],"approvalKey":"_approval-vanocni-svetylka","comments":true},{"slug":"prechodkelectree","title":"Přechod k Electree","v":2,"date":"2026-12-09","status":"review","changes":["Plynulý let vlaštovky kolem 0:19"],"videos":[{"key":"prechodkelectree-nomusic","label":"Bez hudby","file":"PrechodKElectree-NoMusic.mp4","src":"prechodkelectree/v2/PrechodKElectree-NoMusic.mp4","poster":"prechodkelectree/v2/PrechodKElectree-NoMusic.jpg","size":8918329,"w":1080,"h":1920,"seconds":30}],"approvalKey":"_approval-prechodkelectree","comments":true},{"slug":"bezelektriny72h","title":"Bez elektřiny 72 hodin","v":2,"date":"2026-12-05","status":"review","changes":["Text „celé tři dny“ teď nabíhá slovo po slově"],"videos":[{"key":"bezelektriny72h-nomusic","label":"Bez hudby","file":"BezElektriny72h-NoMusic.mp4","src":"bezelektriny72h/v2/BezElektriny72h-NoMusic.mp4","poster":"bezelektriny72h/v2/BezElektriny72h-NoMusic.jpg","size":7003402,"w":1080,"h":1920,"seconds":40.4}],"approvalKey":"_approval-bezelektriny72h","comments":true},{"slug":"putovanielektriny","title":"Putování elektřiny","v":3,"date":"2026-12-09","status":"review","changes":["Nový začátek: dům a průlet oknem k vypínači","Čára do loga roste z vedení"],"videos":[{"key":"putovanielektriny-nomusic","label":"Bez hudby","file":"PutovaniElektriny-NoMusic.mp4","src":"putovanielektriny/v3/PutovaniElektriny-NoMusic.mp4","poster":"putovanielektriny/v3/PutovaniElektriny-NoMusic.jpg","size":10140161,"w":1080,"h":1920,"seconds":39.5}],"approvalKey":"_approval-putovanielektriny","comments":true},{"slug":"zimnivypadky","title":"Zimní výpadky","v":2,"date":"2026-12-05","status":"review","changes":["Ledový „květ“ nahrazen ledovou krustou s rampouchy"],"videos":[{"key":"zimnivypadky-nomusic","label":"Bez hudby","file":"ZimniVypadky-NoMusic.mp4","src":"zimnivypadky/v2/ZimniVypadky-NoMusic.mp4","poster":"zimnivypadky/v2/ZimniVypadky-NoMusic.jpg","size":8802681,"w":1080,"h":1920,"seconds":32}],"approvalKey":"_approval-zimnivypadky","comments":true},{"slug":"ptaci-na-vedeni","title":"Ptáci na vedení","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"ptaci-na-vedeni-nomusic","label":"Bez hudby","file":"PtaciNaVedeni-NoMusic.mp4","src":"ptaci-na-vedeni/v1/PtaciNaVedeni-NoMusic.mp4","poster":"ptaci-na-vedeni/v1/PtaciNaVedeni-NoMusic.jpg","size":11337840,"w":1080,"h":1920,"seconds":34}],"approvalKey":"_approval-ptaci-na-vedeni","comments":true},{"slug":"chytry-elektromer","title":"Chytrý elektroměr","v":2,"date":"2026-12-05","status":"review","changes":["U slova „špion“ přeškrtnuté oko","Plynulejší přechod mezi 0:25 a 0:28"],"videos":[{"key":"chytry-elektromer-nomusic","label":"Bez hudby","file":"ChytryElektromer-NoMusic.mp4","src":"chytry-elektromer/v2/ChytryElektromer-NoMusic.mp4","poster":"chytry-elektromer/v2/ChytryElektromer-NoMusic.jpg","size":6213236,"w":1080,"h":1920,"seconds":30.5}],"approvalKey":"_approval-chytry-elektromer","comments":true},{"slug":"novyclendomacnosti","title":"Nový člen domácnosti","v":2,"date":"2026-12-05","status":"review","changes":["Nový závěr: „Sledujte, jak se mění vaše spotřeba. S případnou úpravou záloh vám v Electree rádi pomůžeme.“"],"videos":[{"key":"novyclendomacnosti-nomusic","label":"Bez hudby","file":"NovyClenDomacnosti-NoMusic.mp4","src":"novyclendomacnosti/v2/NovyClenDomacnosti-NoMusic.mp4","poster":"novyclendomacnosti/v2/NovyClenDomacnosti-NoMusic.jpg","size":8342352,"w":1080,"h":1920,"seconds":38.5}],"approvalKey":"_approval-novyclendomacnosti","comments":true},{"slug":"prebytek-elektriny","title":"Přebytek elektřiny","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"prebytek-elektriny-nomusic","label":"Bez hudby","file":"PrebytekElektriny-NoMusic.mp4","src":"prebytek-elektriny/v1/PrebytekElektriny-NoMusic.mp4","poster":"prebytek-elektriny/v1/PrebytekElektriny-NoMusic.jpg","size":10675792,"w":1080,"h":1920,"seconds":35}],"approvalKey":"_approval-prebytek-elektriny","comments":true},{"slug":"kubiky-vs-kwh","title":"Kubíky vs kWh","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"kubiky-vs-kwh-nomusic","label":"Bez hudby","file":"KubikyVsKWh-NoMusic.mp4","src":"kubiky-vs-kwh/v1/KubikyVsKWh-NoMusic.mp4","poster":"kubiky-vs-kwh/v1/KubikyVsKWh-NoMusic.jpg","size":8952330,"w":1080,"h":1920,"seconds":32}],"approvalKey":"_approval-kubiky-vs-kwh","comments":true}]}/*@END*/;
+const DATA = /*@DATA*/{"project":{"title":"Electree · reels leden–únor","client":"Dodavatel","key":"dodavatel-reels-zima-e90e98d6","type":"carousel","bundle":true,"date":"2026-12-11"},"endpoint":"https://script.google.com/macros/s/AKfycbyR8FEQTIhnetbsjmlv_J0BhK8oJGNCOEnQIuf7bdEbLM_VxPTijkUQ2SWUN2eZltIu/exec","theme":{"label":"Electree · revize","credit":"","avatars":["#D7FF00","#96D5B7","#D8EAE0","#BFE8A8","#E6F59A"]},"versions":[{"slug":"vanocni-svetylka","title":"Vánoční světýlka","v":4,"date":"2026-12-11","status":"review","changes":["Plynulejší hlas v 0:23 (věta namluvená vcelku)"],"videos":[{"key":"vanocni-svetylka-nomusic","label":"Bez hudby","file":"VanocniSvetylka-NoMusic.mp4","src":"vanocni-svetylka/v4/VanocniSvetylka-NoMusic.mp4","poster":"vanocni-svetylka/v4/VanocniSvetylka-NoMusic.jpg","size":11127728,"w":1080,"h":1920,"seconds":37}],"approvalKey":"_approval-vanocni-svetylka","comments":true},{"slug":"prechodkelectree","title":"Přechod k Electree","v":3,"date":"2026-12-11","status":"review","changes":["Nový text v 0:05: údaje o odběrném místě","Reel prodloužen na 40 s"],"videos":[{"key":"prechodkelectree-nomusic","label":"Bez hudby","file":"PrechodKElectree-NoMusic.mp4","src":"prechodkelectree/v3/PrechodKElectree-NoMusic.mp4","poster":"prechodkelectree/v3/PrechodKElectree-NoMusic.jpg","size":11016724,"w":1080,"h":1920,"seconds":39.85}],"approvalKey":"_approval-prechodkelectree","comments":true},{"slug":"bezelektriny72h","title":"Bez elektřiny 72 hodin","v":2,"date":"2026-12-05","status":"review","changes":["Text „celé tři dny“ teď nabíhá slovo po slově"],"videos":[{"key":"bezelektriny72h-nomusic","label":"Bez hudby","file":"BezElektriny72h-NoMusic.mp4","src":"bezelektriny72h/v2/BezElektriny72h-NoMusic.mp4","poster":"bezelektriny72h/v2/BezElektriny72h-NoMusic.jpg","size":7003402,"w":1080,"h":1920,"seconds":40.4}],"approvalKey":"_approval-bezelektriny72h","comments":true},{"slug":"putovanielektriny","title":"Putování elektřiny","v":3,"date":"2026-12-09","status":"review","changes":["Nový začátek: dům a průlet oknem k vypínači","Čára do loga roste z vedení"],"videos":[{"key":"putovanielektriny-nomusic","label":"Bez hudby","file":"PutovaniElektriny-NoMusic.mp4","src":"putovanielektriny/v3/PutovaniElektriny-NoMusic.mp4","poster":"putovanielektriny/v3/PutovaniElektriny-NoMusic.jpg","size":10140161,"w":1080,"h":1920,"seconds":39.5}],"approvalKey":"_approval-putovanielektriny","comments":true},{"slug":"zimnivypadky","title":"Zimní výpadky","v":2,"date":"2026-12-05","status":"review","changes":["Ledový „květ“ nahrazen ledovou krustou s rampouchy"],"videos":[{"key":"zimnivypadky-nomusic","label":"Bez hudby","file":"ZimniVypadky-NoMusic.mp4","src":"zimnivypadky/v2/ZimniVypadky-NoMusic.mp4","poster":"zimnivypadky/v2/ZimniVypadky-NoMusic.jpg","size":8802681,"w":1080,"h":1920,"seconds":32}],"approvalKey":"_approval-zimnivypadky","comments":true},{"slug":"ptaci-na-vedeni","title":"Ptáci na vedení","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"ptaci-na-vedeni-nomusic","label":"Bez hudby","file":"PtaciNaVedeni-NoMusic.mp4","src":"ptaci-na-vedeni/v1/PtaciNaVedeni-NoMusic.mp4","poster":"ptaci-na-vedeni/v1/PtaciNaVedeni-NoMusic.jpg","size":11337840,"w":1080,"h":1920,"seconds":34}],"approvalKey":"_approval-ptaci-na-vedeni","comments":true},{"slug":"chytry-elektromer","title":"Chytrý elektroměr","v":2,"date":"2026-12-05","status":"review","changes":["U slova „špion“ přeškrtnuté oko","Plynulejší přechod mezi 0:25 a 0:28"],"videos":[{"key":"chytry-elektromer-nomusic","label":"Bez hudby","file":"ChytryElektromer-NoMusic.mp4","src":"chytry-elektromer/v2/ChytryElektromer-NoMusic.mp4","poster":"chytry-elektromer/v2/ChytryElektromer-NoMusic.jpg","size":6213236,"w":1080,"h":1920,"seconds":30.5}],"approvalKey":"_approval-chytry-elektromer","comments":true},{"slug":"novyclendomacnosti","title":"Nový člen domácnosti","v":2,"date":"2026-12-05","status":"review","changes":["Nový závěr: „Sledujte, jak se mění vaše spotřeba. S případnou úpravou záloh vám v Electree rádi pomůžeme.“"],"videos":[{"key":"novyclendomacnosti-nomusic","label":"Bez hudby","file":"NovyClenDomacnosti-NoMusic.mp4","src":"novyclendomacnosti/v2/NovyClenDomacnosti-NoMusic.mp4","poster":"novyclendomacnosti/v2/NovyClenDomacnosti-NoMusic.jpg","size":8342352,"w":1080,"h":1920,"seconds":38.5}],"approvalKey":"_approval-novyclendomacnosti","comments":true},{"slug":"prebytek-elektriny","title":"Přebytek elektřiny","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"prebytek-elektriny-nomusic","label":"Bez hudby","file":"PrebytekElektriny-NoMusic.mp4","src":"prebytek-elektriny/v1/PrebytekElektriny-NoMusic.mp4","poster":"prebytek-elektriny/v1/PrebytekElektriny-NoMusic.jpg","size":10675792,"w":1080,"h":1920,"seconds":35}],"approvalKey":"_approval-prebytek-elektriny","comments":true},{"slug":"kubiky-vs-kwh","title":"Kubíky vs kWh","v":1,"date":"2026-12-04","status":"review","changes":[],"videos":[{"key":"kubiky-vs-kwh-nomusic","label":"Bez hudby","file":"KubikyVsKWh-NoMusic.mp4","src":"kubiky-vs-kwh/v1/KubikyVsKWh-NoMusic.mp4","poster":"kubiky-vs-kwh/v1/KubikyVsKWh-NoMusic.jpg","size":8952330,"w":1080,"h":1920,"seconds":32}],"approvalKey":"_approval-kubiky-vs-kwh","comments":true}]}/*@END*/;
 const API = DATA.endpoint;
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -183,7 +184,9 @@ async function load() {
     const r = await fetch(`${API}?project=${encodeURIComponent(DATA.project.key)}`);
     const j = await r.json();
     if (j.ok) {
-      comments = j.comments;
+      // resolved threads (done = TRUE in the Sheet) are hidden from the page, replies included
+      const gone = new Set(j.comments.filter((c) => c.done).map((c) => c.id));
+      comments = j.comments.filter((c) => !gone.has(c.id) && !gone.has(c.parent));
       cards.forEach((c) => c.render());
       approvalBoxes.forEach((r) => r());
     }
@@ -253,7 +256,7 @@ function videoCard(ver, vid) {
   const ticks = el("div", { class: "ticks", role: "group" });
   const scale = el("div", { class: "scale", "aria-hidden": "true" });
   let tickEls = [];
-  let n = 1;
+  let n = 1, per = 1; // per = seconds per tick (long videos get fewer, wider ticks)
   card.append(el("div", { class: "timeline" }, ticks, scale));
 
   // composer
@@ -266,7 +269,8 @@ function videoCard(ver, vid) {
   text.addEventListener("focus", () => video.pause());
   const paint = () => {
     const c = sec();
-    tickEls.forEach((t, i) => { t.classList.toggle("on", i === c); t.classList.toggle("past", i < c); });
+    const ci = Math.floor(c / per);
+    tickEls.forEach((t, i) => { t.classList.toggle("on", i === ci); t.classList.toggle("past", i < ci); });
     send.textContent = `Odeslat · ${at(c)}`;
   };
   video.addEventListener("timeupdate", paint);
@@ -305,14 +309,15 @@ function videoCard(ver, vid) {
     tickEls = [];
     ticks.replaceChildren();
     ticks.setAttribute("aria-label", `${vid.label}${multi ? `, ${c.name}` : ""}, časová osa`);
-    for (let s = 0; s < n; s++) {
+    per = [1, 5, 10, 15, 30, 60].find((p) => n / p <= 120) ?? 60;
+    for (let s = 0; s < n; s += per) {
       const t = el("button", { class: "tick", type: "button", title: fmt(s), "aria-label": `${multi ? `${c.name} ` : ""}v ${fmt(s)}` });
       t.addEventListener("click", () => { video.currentTime = s; });
       ticks.append(t);
       tickEls.push(t);
     }
     scale.replaceChildren();
-    const step = n > 40 ? 10 : n > 12 ? 5 : 1;
+    const step = [1, 5, 10, 30, 60, 120, 300, 600].find((p) => n / p <= 8) ?? 600;
     for (let s = 0; s < n; s += step) {
       const sp = el("span", { text: fmt(s) });
       sp.style.left = `${(s / n) * 100}%`;
@@ -388,7 +393,8 @@ function videoCard(ver, vid) {
   function mark() {
     const roots = mine().filter((c) => !c.parent);
     const here = new Set(roots.filter((c) => c.video === clips[cur].key).map((c) => c.second));
-    tickEls.forEach((t, i) => t.classList.toggle("has", here.has(i)));
+    const hereT = new Set([...here].map((x) => Math.floor(x / per)));
+    tickEls.forEach((t, i) => t.classList.toggle("has", hereT.has(i)));
     const slides = new Set(roots.map((c) => c.video));
     thumbs.forEach((t, j) => t.classList.toggle("has", slides.has(clips[j].key)));
   }
@@ -458,7 +464,11 @@ function versionSection(ver, latest) {
   s.append(approvalBox(ver));
   const landscape = ver.videos.every((v) => v.w > v.h);
   const grid = el("div", { class: `videos${landscape ? " landscape" : ""}` });
-  for (const vid of ver.videos) grid.append(videoCard(ver, vid));
+  for (const vid of ver.videos) {
+    const card = videoCard(ver, vid);
+    if (!landscape && vid.w > vid.h) card.classList.add("wide"); // a 16:9 video among vertical ones gets its own row
+    grid.append(card);
+  }
   s.append(grid);
   if (ver.changes && ver.changes.length) {
     s.append(el("h3", { text: latest ? "Co se v této verzi změnilo" : "Co se změnilo" }));
